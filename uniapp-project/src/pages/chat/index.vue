@@ -78,14 +78,14 @@ export default {
   },
   methods: {
     initWelcome() {
-      const base = `这本书一共包含 ${
-        this.bookTitle ? '《' + this.bookTitle + '》' : '本'
-      }，可以问我文章大意、重点句、语法、单词用法，也可以让我帮你总结文章结构。`
+      const bookHint = this.bookTitle
+        ? `你正在阅读《${this.bookTitle}》`
+        : '当前没有选中书籍'
       const firstQuestion = '请帮我总结这篇文章的内容。'
       this.messages = [
         {
           role: 'assistant',
-          content: base + '现在先回答这个问题：' + firstQuestion
+          content: `${bookHint}。可以问我文章大意、重点句、语法、单词用法，也可以让我帮你总结文章结构。\n\n现在先回答这个问题：${firstQuestion}`
         }
       ]
     },

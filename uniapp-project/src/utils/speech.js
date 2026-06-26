@@ -1,3 +1,8 @@
+export function stop() {
+  if (typeof window === 'undefined' || !window.speechSynthesis) return
+  window.speechSynthesis.cancel()
+}
+
 export function speak(text, lang = 'en-US', callbacks = {}) {
   if (!text) return
 

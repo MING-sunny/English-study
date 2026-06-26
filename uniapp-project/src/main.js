@@ -19,4 +19,10 @@ export function createApp() {
     app
   }
 }
+
+// Client-side mounting for non-SSR dev mode
+if (typeof window !== 'undefined') {
+  const { app: clientApp } = createApp()
+  clientApp.mount('#app')
+}
 // #endif
