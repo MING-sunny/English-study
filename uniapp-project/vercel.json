@@ -2,7 +2,6 @@
   "framework": "vite",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist/build/h5",
-  "rootDirectory": "src",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
