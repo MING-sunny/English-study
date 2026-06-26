@@ -1,15 +1,15 @@
 {
   "pages": [
     {
-      "path": "pages/book-list/index",
-      "style": {
-        "navigationBarTitleText": "书单"
-      }
-    },
-    {
       "path": "pages/upload/index",
       "style": {
         "navigationBarTitleText": "导入文本"
+      }
+    },
+    {
+      "path": "pages/book-list/index",
+      "style": {
+        "navigationBarTitleText": "书单"
       }
     },
     {
@@ -36,5 +36,25 @@
     "navigationBarTitleText": "家庭AI英语学习",
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/upload/index",
+        "text": "导入"
+      },
+      {
+        "pagePath": "pages/book-list/index",
+        "text": "书单"
+      },
+      {
+        "pagePath": "pages/wordbook/index",
+        "text": "错词本"
+      }
+    ]
   }
 }

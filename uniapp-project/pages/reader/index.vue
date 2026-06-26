@@ -95,6 +95,7 @@
 <script>
 import { getBookContent } from '../../api/supabase.js'
 import { speak, stop } from '../../utils/speech.js'
+import { splitWords } from '../../utils/sentence.js'
 import { explainWord, translateSentence } from '../../api/deepseek.js'
 import { addWrongWord } from '../../api/supabase.js'
 

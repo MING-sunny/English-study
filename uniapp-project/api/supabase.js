@@ -1,3 +1,4 @@
+import { createClient } from '@supabase/supabase-js'
 import { getUserId } from '../utils/user.js'
 import { splitSentences } from '../utils/sentence.js'
 
@@ -8,14 +9,10 @@ let supabaseClient = null
 
 function getSupabase() {
   if (!supabaseClient) {
-    // #ifdef H5
-    if (typeof window !== 'undefined' && window.supabase) {
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      throw new Error('Supabase 环境变量未配置')
     }
-    // #endif
-    // #ifndef H5
-    throw new Error('Supabase client is only supported in H5')
-    // #endif
+    supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   }
   return supabaseClient
 }
@@ -55,6 +52,38 @@ export async function getBooks() {
     title: item.title,
     createdAt: item.created_at
   }))
+}
+
+export async function getBookContent(bookId) {
+  const userId = getUserId()
+  const supabase = getSupabase()
+
+  const { data: book, error: bookError } = await supabase
+    .from('books')
+    .select('id, title')
+    .eq('id', bookId)
+    .eq('user_id', userId)
+    .single()
+
+  if (bookError) {
+    throw new Error(bookError.message || '加载书单失败')
+  }
+
+  const { data: content, error: contentError } = await supabase
+    .from('book_content')
+    .select('text')
+    .eq('book_id', bookId)
+    .eq('user_id', userId)
+    .order('sentence_index', { ascending: true })
+
+  if (contentError) {
+    throw new Error(contentError.message || '加载内容失败')
+  }
+
+  return {
+    bookTitle: book.title,
+    sentences: (content || []).map((item) => item.text)
+  }
 }
 
 export async function deleteBook(bookId) {
